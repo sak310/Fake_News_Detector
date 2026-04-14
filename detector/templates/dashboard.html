@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row text-center mb-4">
+
+    <div class="col-md-6">
+        <div class="card-glass">
+            <h4>Fake News</h4>
+            <h2>{{ fake }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card-glass">
+            <h4>Real News</h4>
+            <h2>{{ real }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- Charts -->
+<div class="row">
+
+    <!-- Count Chart -->
+    <div class="col-md-6">
+        <div class="card-glass">
+            <h5 class="text-center">Prediction Distribution</h5>
+            <canvas id="countChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Confidence Chart -->
+    <div class="col-md-6">
+        <div class="card-glass">
+            <h5 class="text-center">Confidence Scores</h5>
+            <canvas id="confidenceChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Count Chart
+new Chart(document.getElementById('countChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Fake', 'Real'],
+        datasets: [{
+            label: 'Count',
+            data: [{{ fake }}, {{ real }}],
+            backgroundColor: ['#ff4d4d', '#00ff99']
+        }]
+    }
+
+});
+
+// Confidence Chart
+new Chart(document.getElementById('confidenceChart'), {
+    type: 'line',
+    data: {
+        labels: {{ labels|safe }},
+        datasets: [{
+            label: 'Confidence',
+            data: {{ confidence_scores|safe }},
+            borderColor: '#00ffff',
+            fill: false
+        }]
+    }
+    options: {
+    animation: {
+        duration: 1500
+    }
+}
+});
+</script>
+
+{% endblock %}

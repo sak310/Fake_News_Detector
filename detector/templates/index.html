@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card-glass text-center">
+
+            <h2 class="mb-3">Fake News Detection</h2>
+            <p>Enter news text and verify authenticity instantly</p>
+
+            <form method="post" onsubmit="showLoader()">
+                {% csrf_token %}
+
+                <textarea name="news" class="form-control mb-3" rows="5"
+                          placeholder="Paste your news here..."></textarea>
+
+                <button type="submit" class="btn btn-custom w-100">
+                    🔍 Check News
+                </button>
+            </form>
+
+            <!-- Loader -->
+            <div id="loader" class="mt-3">
+                <div class="spinner-border text-light"></div>
+                <p>Analyzing...</p>
+            </div>
+
+            <!-- Result -->
+            {% if result %}
+                <div class="result mt-4 
+                    {% if 'Fake' in result %}fake{% else %}real{% endif %}">
+                    {{ result }}
+                </div>
+
+                <div>{{ confidence }}</div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+}
+</script>
+
+{% endblock %}
